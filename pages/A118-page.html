@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Catalog No A118</title>
+
+  <!-- ==========================================
+       EDGE - EXISTING STYLESHEETS
+  ========================================== -->
+
+  <link rel="stylesheet" href="../style/general1.css" />
+   
+  <link rel="stylesheet" href="../style/spec11-wrap.css" />
+  <link rel="stylesheet" href="../style/spec12-wrap.css" />
+  <link rel="stylesheet" href="../style/spec13-wrap.css" />
+
+  
+
+  <link rel="stylesheet" href="../style/A118-page.css" />
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     PAGE NAVIGATION
+========================================== -->
+
+<nav class="top-page-nav" aria-label="Page navigation">
+  <a class="home-tab" href="../index.html">
+    Home Page
+  </a>
+</nav>
+
+
+<!-- ==========================================
+     PRINT / PDF BUTTON
+========================================== -->
+
+<button class="print-btn" onclick="window.print()">
+  PRINT / PDF
+</button>
+
+
+
+
+<main class="page page10 A118-page">
+
+  <section class="house-100 model-page-content A118-sheet">
+
+
+    <!-- ==========================================
+         ROW 1 - EQUIPMENT TITLE
+
+         Centers the equipment title at the
+         top of the specification page.
+
+         The title and catalog identification
+         are positioned on separate lines.
+    ========================================== -->
+
+    <header class="model-page-header A118-header">
+
+      <h1>
+        <span class="A118-title">TRANSFORMER</span>
+
+        <span class="A118-catalog">CATALOG NO.A118</span>
+      </h1>
+
+    </header>
+
+
+    
+
+    <div class="A118-drawing">
+
+      <img src="../image/A118.Rev.1.svg" alt="TRANSFORMER A118" class="A118-svg" />
+
+    </div>
+
+
+    
+
+    <article class="model-page-text-section A118-specs">
+      <h2>CSP TRANSFORMERS HAVE DIRECT CONNECTED PRIMARY ARRESTERS, SECONDARY CIRCUIT</h2><div style="white-space:pre-wrap">BREAKERS, AND INTERNAL PRIMARY VOLTAGE FUSES.
+THIS ELIMINATES THE NEED FOR SEPARATELY MOUNTED PROTECTIVE DEVICES AND
+PROVIDES REDUCED INSTALLATION COSTS. THE MAGNEX INTERRUPTER IS AN OVERCURREN</div>
+    </article>
+
+  </section>
+
+
+  <!-- ==========================================
+       ENGINEERING REVISION FOOTER
+
+       Preserves existing EDGE title block
+       and revision information.
+  ========================================== -->
+
+  <footer class="house-100-footer">
+
+    <div
+      class="house-100-wrap"
+      id="house100-container">
+    </div>
+
+  </footer>
+
+</main>
+
+
+<script>
+
+/* ==========================================
+   PAGE 10 - FOOTER DATA
+========================================== */
+
+const house100Data = {
+
+  main:
+    '<img src="../image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "2",
+    "12-26",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+
+  end: "AP-A118 <br> Pg. 1 OF 1"
+
+};
+
+
+/* ==========================================
+   BUILD ENGINEERING FOOTER TABLE
+
+   Generates the original EDGE revision
+   table using the supplied footer data.
+========================================== */
+
+function buildFooterTable(data, tableClass) {
+
+  return `
+    <table class="${tableClass}">
+      <tbody>
+
+        <tr>
+
+          <td class="cell-main" rowspan="3">
+            ${data.main}
+          </td>
+
+          <td class="cell-two-top" rowspan="2">
+            ${data.initiatedBy}
+          </td>
+
+          <td class="cell-narrow" rowspan="3">
+
+            <div class="cell-narrow-inner">
+              <div>${data.narrow[0]}</div>
+              <div>${data.narrow[1]}</div>
+            </div>
+
+          </td>
+
+          <td class="cell-three-1">
+            ${data.revisionLabels[0]}
+          </td>
+
+          <td class="cell-three-narrow-1">
+            ${data.revisionValues[0]}
+          </td>
+
+          <td class="cell-end" rowspan="3">
+            ${data.end}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="cell-three-2">
+            ${data.revisionLabels[1]}
+          </td>
+
+          <td class="cell-three-narrow-2">
+            ${data.revisionValues[1]}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="cell-two-bottom">
+            ${data.bottomLeft}
+          </td>
+
+          <td class="cell-three-3">
+            ${data.revisionLabels[2]}
+          </td>
+
+          <td class="cell-three-narrow-3">
+            ${data.revisionValues[2]}
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+  `;
+
+}
+
+
+/* ==========================================
+   INSERT FOOTER INTO PAGE
+========================================== */
+
+document.getElementById("house100-container").innerHTML =
+  buildFooterTable(house100Data, "house-100-table");
+
+</script>
+
+</body>
+</html>

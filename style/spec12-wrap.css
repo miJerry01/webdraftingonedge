@@ -1,0 +1,299 @@
+
+/* ============================================================
+   SPEC-12 TABLE
+   Corrected Description / Assembly / Part No. widths
+
+   
+   Scope: Page 2 SPEC-12 table only
+============================================================ */
+
+
+/* ============================================================
+   TABLE WRAPPER
+============================================================ */
+
+.page2 .house-A2-inner.spec12-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+
+  height: auto !important;
+  max-height: none !important;
+
+  margin: 0.10in 0 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box;
+  border-radius: 0;
+
+  overflow: hidden !important;
+}
+
+
+/* ============================================================
+   TABLE CONTAINER
+============================================================ */
+
+.page2 #spec12Table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* ============================================================
+   TABLE STRUCTURE
+============================================================ */
+
+.page2 #spec12Table > table {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+
+  margin: 0 !important;
+
+  box-sizing: border-box;
+
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+
+  border: 1px solid
+    var(--clr--blue_dark, #4b4b4b);
+
+  background: #ffffff;
+}
+
+
+/* ============================================================
+   COLUMN WIDTH DISTRIBUTION
+
+   ITEM NO.       6%
+   DESCRIPTION   40%
+   ASSEMBLY      40% (10 x 4%)
+   PART NO.      14%
+   TOTAL        100%
+============================================================ */
+
+.page2 #spec12Table col.spec12-item-col {
+  width: 6%;
+}
+
+.page2 #spec12Table col.spec12-description-col {
+  width: 40%;
+}
+
+.page2 #spec12Table col.spec12-assembly-col {
+  width: 4%;
+}
+
+.page2 #spec12Table col.spec12-part-col {
+  width: 14%;
+}
+
+
+/* ============================================================
+   TABLE CELLS
+============================================================ */
+
+.page2 #spec12Table th,
+.page2 #spec12Table td {
+  box-sizing: border-box;
+
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  padding: 0.035rem 0.015rem !important;
+
+  border: 1px solid
+    var(--clr--blue_dark, #4b4b4b);
+
+  font-family: Verdana, Geneva, sans-serif;
+
+  font-size: 0.70rem !important;
+
+  line-height: 1.12 !important;
+
+  vertical-align: middle;
+  text-align: center;
+
+  white-space: nowrap !important;
+
+  overflow: hidden;
+
+  text-overflow: clip !important;
+}
+
+
+/* ============================================================
+   TABLE HEADERS
+============================================================ */
+
+.page2 #spec12Table th {
+  background:
+    var(--clr--gray_ivory, #f2f2f2);
+
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0 !important;
+}
+
+
+/* ============================================================
+   ASSEMBLY NUMBER COLUMNS
+   Columns .1 through .10
+
+   Override general.css minimum widths.
+============================================================ */
+
+.page2 #spec12Table thead tr:nth-child(2) th,
+.page2 #spec12Table tbody td:nth-child(n+3):nth-child(-n+12) {
+  width: auto !important;
+
+  min-width: 0 !important;
+  max-width: none !important;
+
+  padding-left: 0.01rem !important;
+  padding-right: 0.01rem !important;
+}
+
+
+/* ============================================================
+   DESCRIPTION COLUMN - LABEL A
+
+   40% of table width.
+   Overrides earlier 33% restriction.
+============================================================ */
+
+.page2 #spec12Table th.description,
+.page2 #spec12Table td.description-cell,
+.page2 #spec12Table tbody td:nth-child(2) {
+  width: auto !important;
+
+  min-width: 0 !important;
+  max-width: none !important;
+
+  padding-left: 0.10rem !important;
+  padding-right: 0.04rem !important;
+
+  text-align: left !important;
+
+  text-overflow: clip !important;
+
+  white-space: nowrap !important;
+}
+
+
+/* ============================================================
+   PART NUMBER COLUMN
+
+   14% width.
+   Preserves AP-0500 hyperlinks.
+============================================================ */
+
+.page2 #spec12Table th.part-number,
+.page2 #spec12Table td.part-number-cell,
+.page2 #spec12Table tbody td:last-child {
+  width: auto !important;
+
+  min-width: 0 !important;
+  max-width: none !important;
+
+  padding-left: 0.03rem !important;
+  padding-right: 0.03rem !important;
+
+  font-size: 0.69rem !important;
+
+  text-align: center;
+
+  white-space: nowrap !important;
+}
+
+
+/* ============================================================
+   AP-0500 HYPERLINK
+============================================================ */
+
+.page2 #spec12Table a.part-number-link {
+  display: inline-block;
+
+  color: #005a9c;
+
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+
+/* HOVER */
+
+.page2 #spec12Table a.part-number-link:hover {
+  color: #003366;
+}
+
+
+/* KEYBOARD FOCUS */
+
+.page2 #spec12Table a.part-number-link:focus-visible {
+  outline: 2px solid #005a9c;
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   PRINT / PDF FORMATTING
+============================================================ */
+
+@media print {
+
+  .page2 .house-A2-inner.spec12-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+  }
+
+  /* TABLE CELL PRINT SIZE */
+
+  .page2 #spec12Table th,
+  .page2 #spec12Table td {
+    font-size: 0.67rem !important;
+
+    padding-top: 0.028rem !important;
+    padding-bottom: 0.028rem !important;
+
+    line-height: 1.08 !important;
+  }
+
+  /* PART NUMBER PRINT SIZE */
+
+  .page2 #spec12Table td.part-number-cell {
+    font-size: 0.66rem !important;
+  }
+
+  /* PRINT HYPERLINK AS BLACK TEXT */
+
+  .page2 #spec12Table .part-number-link {
+    color: #000000 !important;
+
+    text-decoration: none !important;
+  }
+
+  /* DISABLE STICKY HEADER FOR PRINT */
+
+  .page2 #spec12Table thead th {
+    position: static !important;
+  }
+
+}

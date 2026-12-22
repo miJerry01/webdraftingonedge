@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+  <title>Spec-A400</title>
+
+  <!-- MAIN STYLESHEETS -->
+  <link rel="stylesheet" href="style/general.css" />
+  <link rel="stylesheet" href="style/A111-page.css">
+  <link rel="stylesheet" href="style/spec11-wrap.css" />
+  <link rel="stylesheet" href="style/spec12-wrap.css" />
+  <link rel="stylesheet" href="style/spec13-wrap.css" />
+
+  <!-- GOOGLE MODEL VIEWER -->
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+      <!-- EDGE Backend Analytics | Indicator 01 -->
+    <script defer src="/_edge/tracker.js"></script>
+
+<style id="a400-layout">
+.page5 .house-50 {grid-template-rows:auto minmax(0,1fr) auto !important}
+#a400-poles {display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);min-height:0!important;height:100%;width:100%;place-items:center}
+#a400-poles > div {grid-area:1/1;width:100%;height:100%;min-height:0!important;min-width:0;margin:0;padding:0;border:0;background:transparent;display:block}
+#a400-poles > div > img {display:block;width:100%!important;height:100%!important;margin:0;object-fit:fill!important;transform:none}
+#a400-poles {container-type:size}
+@supports (width:1cqh) {
+ #a400-poles > div {width:min(100cqw,105.91716cqh);height:min(100cqh,94.41341cqw)}
+}
+#a400-poles > .house-A-inner {clip-path:polygon(0.00000% 0.00000%, 53.44507% 0.00000%, 53.44507% 19.52663%, 57.91434% 19.52663%, 57.91434% 47.33728%, 51.21043% 47.33728%, 41.71322% 100.00000%, 0.00000% 100.00000%)}
+#a400-poles > .house-B-inner {clip-path:polygon(59.59032% 2.16963%, 59.59032% 48.71795%, 52.88641% 48.71795%, 43.57542% 100.00000%, 100.00000% 100.00000%, 100.00000% 2.16963%)}
+</style>
+<style id="a400-scale">main.page.page5 {box-sizing:border-box!important;width:8.5in!important;height:11in!important;grid-template-rows:minmax(0,1fr) .62in!important;}main.page5 #a400-poles > div {transform:scale(0.97)!important;transform-origin:50% 50%!important;}</style><style id="edge-a400-responsive">
+@media screen and (max-width: 900px) {
+  /* All five sheets in the main Spec-A400 document */
+  body {display:block; padding:8px}
+  body > main.page {
+    box-sizing:border-box; width:100%!important; max-width:816px!important;
+    min-width:0; height:auto!important; min-height:0!important; max-height:none!important;
+    display:grid; grid-template:auto auto / minmax(0,1fr)!important;
+    transform:none!important; margin:0 auto 16px!important; padding:2vw!important;
+  }
+  main.page > section {
+    display:grid; grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto!important; grid-auto-rows:auto;
+    min-width:0; height:auto!important; max-height:none; padding:1.5vw; gap:12px;
+  }
+  main.page > section > header {
+    grid-template-columns:25% minmax(0,1fr); padding:4px 0; margin:0;
+    align-items:center; overflow-wrap:anywhere;
+  }
+  main.page header > div {font-size:clamp(9px,1.6vw,12px)}
+  main.page header h1 {padding:0; font-size:clamp(11px,2vw,16px)}
+  main.page section > article {padding:4px; margin:0; overflow-wrap:anywhere}
+  main.page section > article h2 {font-size:14px}
+  main.page section > article li {font-size:clamp(12px,1.8vw,15px); line-height:1.4}
+  main.page > footer {min-width:0; height:auto; min-height:48px}
+  main.page > footer > div {width:100%; height:auto}
+  main.page footer table {height:100%; width:100%; table-layout:fixed}
+  main.page footer table td, main.page footer .cell-narrow-inner div {
+    font-size:clamp(7px,1.45vw,11px); padding:2px 1px; overflow-wrap:anywhere;
+    white-space:normal;
+  }
+  main.page footer .footer-logo {width:85%; height:auto; max-height:42px}
+  /* 1. Keep room for the viewer and rotation control. */
+  main.page4 .house-A4-inner {height:clamp(320px,95vw,620px); min-height:0}
+  main.page4 #poleViewer {display:block; width:100%; height:100%; min-height:0}
+  /* 2. Separate front and left views. */
+  main.page1 .house-A-inner, main.page1 .house-B-inner {
+    grid-column:1; height:clamp(300px,105vw,550px); min-height:0; margin:0;
+  }
+  main.page1 .house-10 > div > img {
+    width:100%; height:100%; margin:0; object-fit:contain; object-position:center;
+  }
+  /* 4. Keep all thirteen columns accessible inside the table region. */
+  main.page2 .house-A2-inner.spec12-wrap {
+    display:block!important; width:100%!important; min-width:0!important;
+    max-width:100%!important; height:auto!important; max-height:none!important;
+    margin:0!important; overflow:auto!important; transform:none!important;
+  }
+  main.page2 #spec12Table, main.page2 #spec12Table table {
+    width:100%!important; min-width:740px!important; height:auto!important;
+    max-height:none!important; transform:none!important; overflow:visible!important;
+  }
+  main.page2 #spec12Table table td.description-cell {
+    white-space:normal!important; overflow-wrap:anywhere; text-overflow:clip!important;
+  }
+  /* 5. Let every numbered note expand naturally. */
+  main.page3 .house-A3-inner, main.page3 .pullbox-text-section {
+    min-width:0; height:auto!important; max-height:none; overflow:visible;
+    padding:4px; overflow-wrap:anywhere;
+  }
+  main.page3 .pullbox-text-section h1 {font-size:clamp(15px,3vw,20px); margin-bottom:12px}
+  main.page3 .pullbox-text-section h2 {font-size:15px}
+  main.page3 .pullbox-text-section ol {margin-left:2em}
+  main.page3 .pullbox-text-section li {font-size:14px; padding-left:3px}
+  /* Keep navigation out of the drawings on tablets as well as phones. */
+  body .sidebar-toggle {display:inline-flex; align-items:center}
+  body .sidebar {display:none; top:3.8rem; left:auto; right:1rem; background:white;
+    width:min(14rem,90vw); max-height:calc(100vh - 5rem); overflow:auto}
+  body .sidebar.sidebar-open {display:block}
+  body .print-btn {position:static; display:block; margin:12px 0 22px}
+  /* Override a400-scale only on narrow screens. Sheet 3 uses page5. */
+  body > main.page.page5 {
+    width:100%!important; max-width:min(100%,816px)!important;
+    height:auto!important; grid-template-rows:auto auto!important;
+  }
+  main.page.page5 > section.house-50 {
+    grid-template-rows:auto auto auto!important;
+    min-width:0; width:100%; box-sizing:border-box;
+  }
+  /* Two full drawing canvases. Retain the original polygon masks.
+     Center the visible 57.91% and 56.42% portions in their own rows. */
+  main.page5 #a400-poles {
+    container-type:normal; min-width:0; max-width:100%; height:auto; grid-template:auto auto / minmax(0,1fr);
+    row-gap:12px; overflow:hidden;
+  }
+  main.page5 #a400-poles > div {
+    grid-area:1 / 1; width:min(166%,640px); height:auto;
+    aspect-ratio:1.0591716; position:relative;
+    justify-self:unsafe center; transform:translateX(21.04%)!important;
+  }
+  main.page5 #a400-poles > .house-B-inner {
+    grid-row:2; transform:translateX(-21.79%)!important;
+  }
+  main.page5 #a400-poles > div > img {
+    position:absolute; inset:0; max-width:none; max-height:none; margin:0;
+  }
+}
+</style>
+</head>
+</head>
+
+<body>
+
+<!-- ========================================
+     TOP NAVIGATION
+======================================== -->
+
+<nav class="top-page-nav" aria-label="Page navigation">
+
+  <button
+    class="sidebar-toggle"
+    id="sidebarToggle"
+    type="button"
+    aria-controls="standardSidebar"
+    aria-expanded="false">
+    ☰ Standards
+  </button>
+
+</nav>
+
+<!-- ========================================
+     STANDARDS SIDEBAR
+======================================== -->
+
+<aside
+  class="sidebar"
+  id="standardSidebar"
+  aria-label="Electric standard navigation">
+
+  <div class="sidebar-heading">
+    ELECTRIC STANDARDS
+  </div>
+
+  <nav class="house-y_room-y">
+
+    <a href="pages/index1.html" class="sidebar-nav">
+    3D EXPLODE
+    </a>
+ 
+    <a href="pages/A111-page.html" class="sidebar-nav">
+      AP-A111
+    </a>
+
+    <a href="pages/A112-page.html" class="sidebar-nav">
+      AP-A112</a>
+
+    <a href="pages/A113-page.html" class="sidebar-nav">
+      AP-A113
+    </a>
+
+    <a href="pages/A114-page.html" class="sidebar-nav">
+      AP-A114</a>
+    <a href="pages/A115-page.html" class="sidebar-nav">
+      AP-A115</a>
+    <a href="pages/A116-page.html" class="sidebar-nav">
+      AP-A116</a>
+    <a href="pages/A117-page.html" class="sidebar-nav">
+      AP-A117</a>
+    <a href="pages/A118-page.html" class="sidebar-nav">
+      AP-A118</a>
+
+  </nav>
+</aside>
+
+<!-- ========================================
+     PRINT BUTTON
+======================================== -->
+
+<button
+  class="print-btn"
+  type="button"
+  onclick="window.print()">
+  PRINT / PDF
+</button>
+
+<!-- ========================================
+     PAGE 4 - 3D MODEL VIEWER
+======================================== -->
+
+<main class="page page4">
+
+  <section class="house-40">
+
+    <header class="page4-header">
+
+      <div class="page4-mini-text">
+        <strong>USE:</strong>
+        TRENCHING<br>
+        AND CONDUIT
+      </div>
+
+      <h1>
+        TRENCHING, CONDUIT AND EQUIPMENT PLACEMENT<br>
+        UNDERGROUND DISTRIBUTION
+      </h1>
+    </header>
+
+    <div class="house-A4-inner">
+
+      <model-viewer
+        id="poleViewer"
+        class="pole-model-viewer"
+        src="image/Assem-Part-1.glb"
+        alt="Interactive 3D utility pole model"
+        camera-controls
+        touch-action="pan-y"
+        auto-rotate
+        auto-rotate-delay="1500"
+        rotation-per-second="18deg"
+        shadow-intensity="1"
+        shadow-softness="0.8"
+        exposure="1"
+        environment-image="neutral"
+        interaction-prompt="auto"
+        loading="eager"
+        reveal="auto">
+      </model-viewer>
+
+      <button
+        type="button"
+        id="rotationToggle"
+        class="model-rotation-btn"
+        aria-pressed="false"
+        aria-label="Pause model rotation">
+        ❚❚ Pause Rotation
+      </button>
+
+    </div>
+
+    <article class="page4-text-section">
+      <h2>NOTES:</h2>
+
+      <ol>
+        <li>
+          All dimensions are in inches unless otherwise noted.
+        </li>
+        <li>
+          Refer to applicable construction standards for
+          installation requirements.
+        </li>
+        <li>
+          Verify all equipment locations prior to installation.
+        </li>
+        <li>
+          Coordinate field conditions before construction begins.
+        </li>
+        <li>
+          Contact Engineering for clarification of any discrepancies.
+        </li>
+      </ol>
+    </article>
+
+  </section>
+
+  <footer class="house-40-footer">
+    <div
+      class="house-40-wrap"
+      id="house40-container">
+    </div>
+  </footer>
+
+</main>
+
+<!-- ========================================
+     PAGE 1 - ENGINEERING DRAWINGS
+======================================== -->
+
+<main class="page page1">
+
+  <section class="house-10">
+
+    <header class="page1-header">
+
+      <div class="page1-mini-text">
+        <strong>USE:</strong>
+        TRENCHING<br>
+        AND CONDUIT
+      </div>
+
+      <h1>
+        TRENCHING, CONDUIT AND EQUIPMENT PLACEMENT<br>
+        UNDERGROUND DISTRIBUTION
+      </h1>
+    </header>
+
+    <!-- FRONT VIEW -->
+    <div class="house-A-inner">
+      <img
+        src="image/EC-A101_rev-2.2.svg"
+        alt="Front View">
+    </div>
+
+    <!-- LEFT VIEW -->
+    <div class="house-B-inner">
+      <img
+        src="image/EC-A101_rev-2.1.svg"
+        alt="Left View">
+    </div>
+
+    <article class="page1-text-section">
+      <h2>NOTES:</h2>
+
+      <ol>
+        <li>
+          All dimensions are in inches unless otherwise noted.
+        </li>
+        <li>
+          Refer to applicable construction standards for
+          installation requirements.
+        </li>
+        <li>
+          Verify all equipment locations prior to installation.
+        </li>
+        <li>
+          Coordinate field conditions before construction begins.
+        </li>
+        <li>
+          Contact Engineering for clarification of any discrepancies.
+        </li>
+      </ol>
+    </article>
+
+  </section>
+
+  <footer class="house-2">
+    <div class="house-2-wrap" id="house2-container"></div>
+  </footer>
+
+</main>
+
+<!-- ========================================
+     PAGE 5 - ENGINEERING DRAWING
+======================================== -->
+
+<main class="page page5">
+
+  <section class="house-50">
+
+    <header class="page5-header">
+
+      <div class="page5-mini-text">
+        <strong>USE:</strong>
+        TRENCHING<br>
+        AND CONDUIT
+      </div>
+
+      <h1>
+        TRENCHING, CONDUIT AND EQUIPMENT PLACEMENT<br>
+        UNDERGROUND DISTRIBUTION
+      </h1>
+    </header>
+
+    <div class="house-50-inner" id="a400-poles">
+      <div class="house-A-inner"><img src="image/A400-woodPole_fig1.svg" alt="Figure 1. Wood pole transformer installed, front view"></div>
+      <div class="house-B-inner"><img src="image/A400-woodPole_fig2.svg" alt="Figure 2. Wood pole transformer installed, side view"></div>
+    </div>
+
+    <article class="page5-text-section">
+      <h2>NOTES:</h2>
+
+      <ol>
+        <li>
+          All dimensions are in inches unless otherwise noted.
+        </li>
+        <li>
+          Refer to applicable construction standards for
+          installation requirements.
+        </li>
+        <li>
+          Verify all equipment locations prior to installation.
+        </li>
+        <li>
+          Coordinate field conditions before construction begins.
+        </li>
+        <li>
+          Contact Engineering for clarification of any discrepancies.
+        </li>
+      </ol>
+    </article>
+
+  </section>
+
+  <footer class="house-50-footer">
+    <div class="house-50-wrap" id="house50-container"></div>
+  </footer>
+
+</main>
+
+<!-- ========================================
+     PAGE 2 - SPEC-12 ASSEMBLY TABLE
+======================================== -->
+
+<main class="page page2">
+
+  <section class="house-20">
+
+    <header class="page2-header">
+
+      <div class="page2-mini-text">
+        <strong>USE:</strong>
+        TRENCHING<br>
+        AND CONDUIT
+      </div>
+
+      <h1>
+        TRENCHING, CONDUIT AND EQUIPMENT PLACEMENT<br>
+        UNDERGROUND DISTRIBUTION
+      </h1>
+    </header>
+
+    <!-- SPEC-12 TABLE CONTAINER -->
+    <div class="house-A2-inner spec12-wrap">
+      <div id="spec12Table"></div>
+    </div>
+
+    <article class="page2-text-section">
+      <h2>NOTES:</h2>
+
+      <ol>
+        <li>
+          All dimensions are in inches unless otherwise noted.
+        </li>
+        <li>
+          Refer to applicable construction standards for
+          installation requirements.
+        </li>
+        <li>
+          Verify all equipment locations prior to installation.
+        </li>
+        <li>
+          Coordinate field conditions before construction begins.
+        </li>
+        <li>
+          Contact Engineering for clarification of any discrepancies.
+        </li>
+      </ol>
+    </article>
+
+  </section>
+
+  <footer class="house-20-footer">
+    <div class="house-20-wrap" id="house20-container"></div>
+  </footer>
+
+</main>
+
+<!-- ========================================
+     PAGE 3 - TRENCHING AND CONDUIT NOTES
+======================================== -->
+
+<main class="page page3">
+
+  <section class="house-30">
+
+    <div class="house-A3-inner">
+
+      <article class="pullbox-text-section">
+
+        <h1>TRENCHING AND CONDUIT: GENERAL NOTES</h1>
+
+        <!-- BEFORE EXCAVATION -->
+        <h2>Before excavation</h2>
+
+        <ol>
+          <li>
+            Request utility locates (811) and field-verify
+            marked lines before digging (29 CFR 1926.651(b)).
+          </li>
+          <li>
+            Verify the conduit route, bend locations, and
+            equipment pad positions against the construction drawings.
+          </li>
+          <li>
+            Do not excavate within [3 ft] of a guy anchor rod
+            or under energized or owner-installed equipment
+            unless owner personnel are present.
+          </li>
+        </ol>
+
+        <!-- EXCAVATION SAFETY -->
+        <h2>
+          Excavation safety (29 CFR 1926 Subpart P)
+        </h2>
+
+        <ol start="4">
+          <li>
+            A competent person must inspect the excavation
+            daily and after any rain, vibration, or change in
+            conditions (1926.651(k)).
+          </li>
+          <li>
+            Excavations 5 ft or deeper require a protective
+            system (sloping, benching, shoring, or shielding)
+            unless cut in stable rock (1926.652).
+            Excavations over 20 ft require a registered
+            professional engineer's design.
+          </li>
+          <li>
+            Keep spoil and equipment at least 2 ft from the edge
+            (1926.651(j)(2)). Place spoil on the side opposite
+            the access point where practical.
+          </li>
+          <li>
+            Provide a ladder or ramp within 25 ft of lateral
+            travel for any trench 4 ft or deeper (1926.651(c)(2)).
+          </li>
+          <li>
+            Control water accumulation, and test the atmosphere
+            where a hazardous atmosphere is reasonably expected
+            (1926.651(g), (h)).
+          </li>
+        </ol>
+
+        <!-- CONDUIT INSTALLATION -->
+        <h2>Conduit installation</h2>
+
+        <ol start="9">
+          <li>
+            Trench depth: [36 in] minimum for service runs,
+            or as required by NESC Rule 352 and the project drawings.
+          </li>
+          <li>
+            Conduit: PVC Schedule 40 meeting ASTM D1785,
+            with fittings to ASTM D2466. Do not use other
+            conduit types where connecting to existing equipment.
+          </li>
+          <li>
+            Bends must not be tighter than the cable
+            manufacturer's minimum bending radius or the NEC
+            minimum, whichever is larger.
+          </li>
+          <li>
+            Install service conduit at the same time as primary
+            and secondary conduit. Tie off and cap all conduit ends
+            at equipment locations before requesting inspection.
+          </li>
+          <li>
+            Provide a [2 ft x 5 ft] bell hole when modifying
+            existing cable-in-conduit.
+          </li>
+        </ol>
+
+      </article>
+    </div>
+
+  </section>
+
+  <footer class="house-30-footer">
+    <div class="house-30-wrap" id="house30-container"></div>
+  </footer>
+
+</main>
+
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<script>
+
+/* ==========================================
+   PAGE 2 - SPEC-12 TABLE DATA
+   22 ITEMS
+========================================== */
+
+const tableData12 = [
+
+  [1,"EYE, NUT",3,"",3,3,"",3,"",3,3,"","AP-0040"],
+  [2,"DEADEND CLAMP STRAIN",3,"",3,3,"",3,"",3,3,"","AP-0033"],
+  [3,"CLEVIS SECONDARY NEUTRAL",3,"",3,3,"",3,"",3,3,"","AP-0032"],
+  [4,"BRACKET, CROSS-ARM",3,"",3,3,"",3,"",3,3,"","AP-0081"],
+  [5,"CUTOUT, POLYMER W/ 100A",4,"",6,6,"",4,"",6,4,5,"AP-0060"],
+  [6,"INSULATOR, PIN, VISE TOP",2,"",3,3,"",2,"",3,2,15,"AP-0070"],
+  [7,"INSULATOR, 15KV",3,"",3,3,"",3,"",3,3,"","AP-0500"],
+  [8,"TRANSFORMER",3,"",3,3,"",3,"",3,3,"","AP-0080"],
+
+  [9,"EYE, NUT","",3,"","",3,"",3,"",3,"","AP-0040"],
+  [10,"DEADEND CLAMP STRAIN","",3,"","",3,"",3,"",3,11,"AP-0033"],
+  [11,"CLEVIS SECONDARY NEUTRAL",5,4,"","",6,"",4,"",6,"","AP-0032"],
+  [12,"BRACKET, CROSS-ARM","",1,"","",1,"",1,"",1,"","AP-0081"],
+  [13,"CUTOUT, POLYMER W/ 100A","",6,"","",4,"",6,"",4,8,"AP-0060"],
+  [14,"INSULATOR, PIN, VISE TOP","",3,"","",3,"",3,"",3,"","AP-0070"],
+  [15,"INSULATOR, 15KV","",3,"","",2,"",3,"",2,"","AP-0500"],
+  [16,"TRANSFORMER","",3,"","",3,"",3,"",3,"","AP-0080"],
+
+  [17,"INSULATOR, PIN, VISE TOP",7,3,"","",3,"",3,"",3,"","AP-0070"],
+  [18,"INSULATOR, PIN, VISE TOP","",3,"","",3,"",3,"",3,"","AP-0070"],
+  [19,"CUTOUT, POLYMER W/ 100A",4,"",6,6,"",4,"",6,4,"","AP-0060"],
+  [20,"DEADEND CLAMP STRAIN",3,"",3,3,"",3,"",3,3,"","AP-0033"],
+  [21,"CLEVIS SECONDARY NEUTRAL",3,"",3,3,"",3,"",3,3,9,"AP-0032"],
+  [22,"CLEVIS SECONDARY NEUTRAL",3,1,3,3,8,3,6,3,3,"","AP-0032"]
+
+];
+
+
+/* ==========================================
+   BUILD SPEC-12 TABLE
+
+   ITEM NO.       6%
+   DESCRIPTION   40%
+   ASSEMBLY      40%
+   PART NO.      14%
+========================================== */
+
+function buildSpec12Table() {
+
+  let html = `
+
+    <table>
+
+      <colgroup>
+        <col class="spec12-item-col">
+        <col class="spec12-description-col">
+        <col class="spec12-assembly-col" span="10">
+        <col class="spec12-part-col">
+      </colgroup>
+
+      <thead>
+
+        <tr>
+
+          <th class="item-header" rowspan="2">
+            Item<br>No.
+          </th>
+
+          <th class="description" rowspan="2">
+            Description
+          </th>
+
+          <th class="assembly-header" colspan="10">
+            Assembly Number
+          </th>
+
+          <th class="part-number" rowspan="2">
+            Part No.
+          </th>
+
+        </tr>
+
+        <tr>
+          <th>.1</th>
+          <th>.2</th>
+          <th>.3</th>
+          <th>.4</th>
+          <th>.5</th>
+          <th>.6</th>
+          <th>.7</th>
+          <th>.8</th>
+          <th>.9</th>
+          <th>.10</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+  `;
+
+  /* ======================================
+     INSERT ALL 22 ROWS
+
+     HYPERLINKS:
+     AP-0500 -> INSULATOR PAGE
+     AP-0032 -> SECONDARY CLEVIS PAGE
+  ====================================== */
+
+  tableData12.forEach((row) => {
+
+    html += `
+
+      <tr>
+
+        <!-- ITEM NUMBER -->
+        <td>
+          ${row[0]}
+        </td>
+
+        <!-- DESCRIPTION -->
+        <td class="description-cell">
+          ${row[1]}
+        </td>
+
+        <!-- TEN ASSEMBLY NUMBERS -->
+
+        <td>${row[2]}</td>
+        <td>${row[3]}</td>
+        <td>${row[4]}</td>
+        <td>${row[5]}</td>
+        <td>${row[6]}</td>
+        <td>${row[7]}</td>
+        <td>${row[8]}</td>
+        <td>${row[9]}</td>
+        <td>${row[10]}</td>
+        <td>${row[11]}</td>
+
+        <!-- ==================================
+             PART NUMBER HYPERLINKS
+        ================================== -->
+
+        <td class="part-number-cell">
+
+          ${
+            row[12] === "AP-0500"
+
+              ? `<a
+                   href="pages/A111-page.html"
+                   class="part-number-link"
+                   title="View AP-0500 - 15kV Insulator Specifications">
+                   ${row[12]}
+                 </a>`
+
+              : row[12] === "AP-0032"
+
+              ? `<a
+                   href="pages/A113-page.html"
+                   class="part-number-link"
+                   title="View AP-0032 - Secondary Deadend Clevis Specifications">
+                   ${row[12]}
+                 </a>`
+
+              : row[12] === "AP-0040"
+                ? `<a href="pages/A114-page.html" class="part-number-link" title="View AP-0040 - AP-A114">${row[12]}</a>`
+              : row[12] === "AP-0081"
+                ? `<a href="pages/A115-page.html" class="part-number-link" title="View AP-0081 - AP-A115">${row[12]}</a>`
+              : row[12] === "AP-0060"
+                ? `<a href="pages/A116-page.html" class="part-number-link" title="View AP-0060 - AP-A116">${row[12]}</a>`
+              : row[12] === "AP-0070"
+                ? `<a href="pages/A117-page.html" class="part-number-link" title="View AP-0070 - AP-A117">${row[12]}</a>`
+              : row[12] === "AP-0080"
+                ? `<a href="pages/A118-page.html" class="part-number-link" title="View AP-0080 - AP-A118">${row[12]}</a>`
+              : row[12]
+          }
+
+        </td>
+
+      </tr>
+
+    `;
+
+  });
+
+  /* CLOSE TABLE */
+
+  html += `
+      </tbody>
+    </table>
+  `;
+
+  /* RENDER TABLE */
+
+  const tableContainer =
+    document.getElementById("spec12Table");
+
+  if (tableContainer) {
+    tableContainer.innerHTML = html;
+  }
+
+}
+
+/* BUILD SPEC-12 TABLE */
+buildSpec12Table();
+
+
+/* ==========================================
+   FOOTER DATA
+========================================== */
+
+/* PAGE 1 FOOTER */
+
+const house2Data = {
+
+  main:
+    '<img src="image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "1",
+    "07-20",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+  end: "AC-A100 <br> Pg. 2 OF 5"
+
+};
+
+
+/* PAGE 2 FOOTER */
+
+const house20Data = {
+
+  main:
+    '<img src="image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "1",
+    "07-20",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+  end: "AC-A100 <br> Pg. 4 OF 5"
+
+};
+
+
+/* PAGE 3 FOOTER */
+
+const house30Data = {
+
+  main:
+    '<img src="image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "1",
+    "07-20",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+  end: "AC-A100 <br> Pg. 5 OF 5"
+
+};
+
+
+/* PAGE 4 FOOTER */
+
+const house40Data = {
+
+  main:
+    '<img src="image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "1",
+    "07-20",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+  end: "AC-A100 <br> Pg. 1 OF 5"
+
+};
+
+
+/* PAGE 5 FOOTER */
+
+const house50Data = {
+
+  main:
+    '<img src="image/Logo3.svg" alt="EDGE Logo" class="footer-logo">',
+
+  initiatedBy: "INITIATED BY",
+  narrow: ["EON", "12-23"],
+
+  revisionLabels: [
+    "REVISION No.",
+    "STANDARDS",
+    "REVISED BY"
+  ],
+
+  revisionValues: [
+    "1",
+    "07-20",
+    "IEA"
+  ],
+
+  bottomLeft: "STANDARDS",
+  end: "AC-A100 <br> Pg. 3 OF 5"
+
+};
+
+
+/* ==========================================
+   BUILD FOOTER TABLES
+========================================== */
+
+function buildFooterTable(data, tableClass) {
+
+  return `
+
+    <table class="${tableClass}">
+
+      <tbody>
+
+        <tr>
+
+          <!-- EDGE LOGO -->
+
+          <td class="cell-main" rowspan="3">
+            ${data.main}
+          </td>
+
+          <!-- INITIATED BY -->
+
+          <td class="cell-two-top" rowspan="2">
+            ${data.initiatedBy}
+          </td>
+
+          <!-- EON / DATE -->
+
+          <td class="cell-narrow" rowspan="3">
+
+            <div class="cell-narrow-inner">
+              <div>${data.narrow[0]}</div>
+              <div>${data.narrow[1]}</div>
+            </div>
+
+          </td>
+
+          <!-- REVISION LABEL -->
+
+          <td class="cell-three-1">
+            ${data.revisionLabels[0]}
+          </td>
+
+          <!-- REVISION VALUE -->
+
+          <td class="cell-three-narrow-1">
+            ${data.revisionValues[0]}
+          </td>
+
+          <!-- DRAWING NUMBER -->
+
+          <td class="cell-end" rowspan="3">
+            ${data.end}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="cell-three-2">
+            ${data.revisionLabels[1]}
+          </td>
+
+          <td class="cell-three-narrow-2">
+            ${data.revisionValues[1]}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td class="cell-two-bottom">
+            ${data.bottomLeft}
+          </td>
+
+          <td class="cell-three-3">
+            ${data.revisionLabels[2]}
+          </td>
+
+          <td class="cell-three-narrow-3">
+            ${data.revisionValues[2]}
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  `;
+
+}
+
+
+/* ==========================================
+   INSERT FOOTERS INTO PAGES
+========================================== */
+
+/* PAGE 1 */
+
+document.getElementById("house2-container").innerHTML =
+  buildFooterTable(house2Data, "house-2-table");
+
+/* PAGE 2 */
+
+document.getElementById("house20-container").innerHTML =
+  buildFooterTable(house20Data, "house-20-table");
+
+/* PAGE 3 */
+
+document.getElementById("house30-container").innerHTML =
+  buildFooterTable(house30Data, "house-30-table");
+
+/* PAGE 4 */
+
+document.getElementById("house40-container").innerHTML =
+  buildFooterTable(house40Data, "house-40-table");
+
+/* PAGE 5 */
+
+document.getElementById("house50-container").innerHTML =
+  buildFooterTable(house50Data, "house-50-table");
+
+
+/* ==========================================
+   3D MODEL ROTATION CONTROL
+========================================== */
+
+document
+  .querySelectorAll(".model-rotation-btn")
+  .forEach((rotationToggle) => {
+
+    const viewerWrap =
+      rotationToggle.closest(
+        ".house-A4-inner, .model-viewer-wrap"
+      );
+
+    const poleViewer =
+      viewerWrap?.querySelector("model-viewer");
+
+    if (!poleViewer) return;
+
+    rotationToggle.addEventListener(
+      "click",
+      function () {
+
+        const rotationIsActive =
+          poleViewer.hasAttribute("auto-rotate");
+
+        /* PAUSE ROTATION */
+
+        if (rotationIsActive) {
+
+          poleViewer.removeAttribute("auto-rotate");
+
+          rotationToggle.innerHTML =
+            "▶ Play Rotation";
+
+          rotationToggle.setAttribute(
+            "aria-label",
+            "Play model rotation"
+          );
+
+          rotationToggle.setAttribute(
+            "aria-pressed",
+            "true"
+          );
+
+          rotationToggle.classList.add(
+            "rotation-paused"
+          );
+
+        }
+
+        /* PLAY ROTATION */
+
+        else {
+
+          poleViewer.setAttribute(
+            "auto-rotate",
+            ""
+          );
+
+          rotationToggle.innerHTML =
+            "❚❚ Pause Rotation";
+
+          rotationToggle.setAttribute(
+            "aria-label",
+            "Pause model rotation"
+          );
+
+          rotationToggle.setAttribute(
+            "aria-pressed",
+            "false"
+          );
+
+          rotationToggle.classList.remove(
+            "rotation-paused"
+          );
+
+        }
+
+      }
+    );
+
+  });
+
+
+/* ==========================================
+   MOBILE SIDEBAR TOGGLE
+========================================== */
+
+const sidebarToggle =
+  document.getElementById("sidebarToggle");
+
+const standardSidebar =
+  document.getElementById("standardSidebar");
+
+if (sidebarToggle && standardSidebar) {
+
+  sidebarToggle.addEventListener(
+    "click",
+    () => {
+
+      const isOpen =
+        standardSidebar.classList.toggle(
+          "sidebar-open"
+        );
+
+      sidebarToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    }
+  );
+
+  /* CLOSE SIDEBAR AFTER LINK SELECTION */
+
+  standardSidebar
+    .querySelectorAll("a")
+    .forEach((link) => {
+
+      link.addEventListener(
+        "click",
+        () => {
+
+          if (window.innerWidth < 650) {
+
+            standardSidebar.classList.remove(
+              "sidebar-open"
+            );
+
+            sidebarToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+          }
+
+        }
+      );
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
